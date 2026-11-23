@@ -32,7 +32,7 @@ Imagine as a software developer your laptop gets stolen in a taxi or your hard d
 - Automated timestamping
 - Custom destination
 - Smart Rotation
-- Built in safety guides checks
+- Built-in safety guides checks
 - Verbose Mode
 - Help Guide
 
