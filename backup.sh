@@ -22,6 +22,23 @@ die() {
     echo "Error: $*" >&2
     exit "$code"
 }
+
+create_backup() {
+    local src="$1"
+    local dest="$2"
+    local name timestamp archive
+
+    name="$(basename "$src")"
+    timestamp="$(date +%Y%m%d-%H%M%S)"
+    archive="$dest/$name-$timestamp.tar.gz"
+
+    mkdir -p "$dest" || die 1 "cannot create folder '$dest'"
+
+    tar -czf "$archive" -C "$(dirname "$src")" "$name" || die 1 "backup of '$src' failed"
+
+    echo "Backup created: $archive"
+}
+
 main() {
     local dest="$DEFAULT_DEST"
     local keep="$DEFAULT_KEEP"
@@ -53,9 +70,7 @@ main() {
         die 2 "KEEP must be a positive whole number, got '$keep'"
     fi
 
-    echo "SOURCE: '$src'"
-    echo "DEST: '$dest'"
-    echo "KEEP: '$keep'"
+        create_backup "$src" "$dest"
 }
 
 main "$@"
