@@ -69,6 +69,7 @@ main() {
     if ! [[ "$keep" =~ ^[1-9][0-9]*$ ]]; then
         die 2 "KEEP must be a positive whole number, got '$keep'"
     fi
+        src="$(cd "$src" && pwd)"
 
         create_backup "$src" "$dest"
 }
