@@ -23,7 +23,26 @@ die() {
     exit "$code"
 }
 main() {
-    usage
+    local dest="$DEFAULT_DEST"
+    local keep="$DEFAULT_KEEP"
+    local src opt
+
+    while getopts ":d:k:h" opt; do
+        case "$opt" in
+            d) dest="$OPTARG" ;;
+            k) keep="$OPTARG" ;;
+            h) usage; exit 0 ;;
+            :) die 2 "option -$OPTARG needs a value" ;;
+            \?) die 2 "unknown option -$OPTARG" ;;
+        esac
+    done
+    shift $((OPTIND - 1))
+
+    src="$1"
+
+    echo "SOURCE: '$src'"
+    echo "DEST: '$dest'"
+    echo "KEEP: '$keep'"
 }
 
 main "$@"
