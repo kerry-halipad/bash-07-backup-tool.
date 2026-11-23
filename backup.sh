@@ -72,6 +72,26 @@ main() {
         src="$(cd "$src" && pwd)"
 
         create_backup "$src" "$dest"
+
+        rotate_backups "$dest" "$(basename "$src")" "$keep"
+
+    rotate_backups() {
+        local dest="$1"
+        local name="$2"
+        local keep="$3"
+        local files=()
+        local count i
+
+        shopt -s nullglob
+        files=("$dest/$name"-[0-9][0-9][0-9][0-9][0-9][0-9][0-9][0-9]-[0-9][0-9][0-9][0-9][0-9][0-9].tar.gz)
+        shopt -u nullglob
+
+        count="${#files[@]}"
+        for ((i = 0; i < count - keep; i++)); do
+            rm -f -- "${files[i]}"
+    done
+}
+
 }
 
 main "$@"

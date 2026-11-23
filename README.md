@@ -40,7 +40,7 @@ Imagine as a software developer your laptop gets stolen in a taxi or your hard d
 
 ## 📷 Screenshots
 
-![alt text](assets/image.png)
+![alt text](<assets/Pasted image.png>)
 
 ---
 
