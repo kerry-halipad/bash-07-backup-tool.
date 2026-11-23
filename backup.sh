@@ -40,6 +40,19 @@ main() {
 
     src="$1"
 
+    if [[ -z "$src" ]]; then
+        usage >&2
+        die 2 "missing SOURCE folder"
+    fi
+
+    if [[ ! -d "$src" ]]; then
+        die 2 "'$src' is not a folder or does not exist"
+    fi
+
+    if ! [[ "$keep" =~ ^[1-9][0-9]*$ ]]; then
+        die 2 "KEEP must be a positive whole number, got '$keep'"
+    fi
+
     echo "SOURCE: '$src'"
     echo "DEST: '$dest'"
     echo "KEEP: '$keep'"
