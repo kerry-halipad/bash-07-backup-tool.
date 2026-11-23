@@ -5,9 +5,15 @@ DEFAULT_DEST="$HOME/backups"
 DEFAULT_KEEP=5
 
 usage() {
-    
-echo "usage: backup.sh [-d DEST] [-k KEEP] SOURCE"
 
+    cat <<EOF
+Usage: $(basename "$0") [-d DEST] [-k KEEP] SOURCE
+
+Options:
+  -d DEST   where to store backups (default: $DEFAULT_DEST)
+  -k KEEP   how many backups to keep (default: $DEFAULT_KEEP)
+  -h        show this help
+EOF
 }
 
 die() {
